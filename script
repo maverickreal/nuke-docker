@@ -1,0 +1,20 @@
+#!/usr/bin/env zsh
+
+echo "🗑️  Docker Nuke - Deleting ALL containers, images, volumes & networks..."
+
+# Stop all running containers
+docker stop $(docker ps -aq) 2>/dev/null || true
+
+# Remove all containers (force)
+docker rm -f $(docker ps -aq) 2>/dev/null || true
+
+# Remove all images
+docker rmi -f $(docker images -aq) 2>/dev/null || true
+
+# Remove all volumes
+docker volume rm -f $(docker volume ls -q) 2>/dev/null || true
+
+# Remove all custom networks
+docker network rm $(docker network ls -q --filter "type=custom") 2>/dev/null || true
+
+echo "✅ Docker is now completely clean!"
